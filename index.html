@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#137A53"><title>企業版ふるさと納税ガイド</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Zen+Old+Mincho:wght@400;600;700;900&display=swap">
+
+<style>
+:root{
+  /* light (default) */
+  --paper:#F5F8F3;
+  --surface:#FFFFFF;
+  --surface-2:#F0F4EC;
+  --ink:#15241E;
+  --ink-soft:#4C5A53;
+  --ink-faint:#7C8A82;
+  --emerald:#137A53;
+  --emerald-deep:#0C5B3D;
+  --emerald-tint:#E4F0E9;
+  --gold:#B47C13;
+  --gold-bright:#D79A1F;
+  --gold-tint:#F6ECD5;
+  --civic:#2E5E7E;
+  --civic-tint:#E1EAF1;
+  --line:rgba(20,40,32,.12);
+  --line-strong:rgba(20,40,32,.22);
+  --shadow:0 1px 2px rgba(20,40,32,.05), 0 12px 32px -18px rgba(20,40,32,.28);
+  --shadow-lift:0 2px 6px rgba(20,40,32,.06), 0 24px 60px -28px rgba(20,40,32,.4);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0E1613;
+    --surface:#16211C;
+    --surface-2:#1D2A24;
+    --ink:#ECF3ED;
+    --ink-soft:#AEBDB4;
+    --ink-faint:#7E8E85;
+    --emerald:#43C08A;
+    --emerald-deep:#2C9E6E;
+    --emerald-tint:#16302479;
+    --gold:#E4B24E;
+    --gold-bright:#F0C165;
+    --gold-tint:#2c260f80;
+    --civic:#79ABCD;
+    --civic-tint:#1a2c3a80;
+    --line:rgba(215,232,222,.13);
+    --line-strong:rgba(215,232,222,.24);
+    --shadow:0 1px 2px rgba(0,0,0,.3), 0 14px 34px -18px rgba(0,0,0,.7);
+    --shadow-lift:0 2px 6px rgba(0,0,0,.35), 0 26px 64px -28px rgba(0,0,0,.8);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0E1613;
+  --surface:#16211C;
+  --surface-2:#1D2A24;
+  --ink:#ECF3ED;
+  --ink-soft:#AEBDB4;
+  --ink-faint:#7E8E85;
+  --emerald:#43C08A;
+  --emerald-deep:#2C9E6E;
+  --emerald-tint:#16302479;
+  --gold:#E4B24E;
+  --gold-bright:#F0C165;
+  --gold-tint:#2c260f80;
+  --civic:#79ABCD;
+  --civic-tint:#1a2c3a80;
+  --line:rgba(215,232,222,.13);
+  --line-strong:rgba(215,232,222,.24);
+  --shadow:0 1px 2px rgba(0,0,0,.3), 0 14px 34px -18px rgba(0,0,0,.7);
+  --shadow-lift:0 2px 6px rgba(0,0,0,.35), 0 26px 64px -28px rgba(0,0,0,.8);
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Zen Kaku Gothic New",-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+  font-size:1.0625rem;
+  line-height:1.9;
+  font-feature-settings:"palt" 1;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+.wrap{max-width:78rem;margin:0 auto;padding:0 clamp(1.15rem,4vw,2.5rem)}
+.narrow{max-width:52rem;margin-left:auto;margin-right:auto}
+
+h1,h2,h3{font-family:"Zen Old Mincho",serif;font-weight:700;line-height:1.35;text-wrap:balance;margin:0}
+p{margin:0}
+a{color:var(--emerald-deep);text-underline-offset:3px;text-decoration-thickness:1px}
+:root[data-theme="dark"] a,:root:not([data-theme="light"]) a{}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) a{color:var(--emerald)}}
+:root[data-theme="dark"] a{color:var(--emerald)}
+
+.eyebrow{
+  font-family:"Zen Kaku Gothic New",sans-serif;
+  font-weight:700;font-size:.74rem;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--emerald);
+  display:inline-flex;align-items:center;gap:.6em;
+}
+.eyebrow::before{content:"";width:1.7rem;height:1px;background:var(--emerald);opacity:.7}
+
+.tabular{font-variant-numeric:tabular-nums;font-feature-settings:"palt" 0}
+
+/* ---------- section rhythm ---------- */
+section{padding:clamp(3.5rem,8vw,6.5rem) 0}
+.sec-head{max-width:44rem;margin-bottom:clamp(2rem,4vw,3rem)}
+.sec-head h2{font-size:clamp(1.7rem,3.6vw,2.6rem);margin:.6rem 0 .8rem}
+.sec-head p{color:var(--ink-soft);font-size:1.06rem}
+.band{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;overflow:hidden;
+  padding:clamp(3.2rem,7vw,5.5rem) 0 clamp(3rem,6vw,4.5rem);
+}
+.hero::before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(60% 55% at 82% 8%, var(--emerald-tint), transparent 70%),
+    radial-gradient(50% 45% at 6% 92%, var(--gold-tint), transparent 70%);
+  opacity:.85;
+}
+.hero .wrap{position:relative;z-index:1}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(2rem,4vw,3.5rem);align-items:center}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr;gap:2.4rem}}
+.hero h1{font-size:clamp(2.2rem,5.4vw,4rem);font-weight:900;letter-spacing:.01em}
+.hero h1 .hl{color:var(--emerald);position:relative;white-space:nowrap}
+.hero .lede{margin-top:1.4rem;font-size:clamp(1.02rem,1.6vw,1.2rem);color:var(--ink-soft);max-width:34rem}
+.tagpair{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.8rem}
+.chip{
+  font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700;font-size:.8rem;
+  padding:.42rem .85rem;border-radius:999px;border:1px solid var(--line-strong);
+  color:var(--ink-soft);background:var(--surface);
+}
+.chip.emph{color:var(--emerald-deep);border-color:color-mix(in srgb,var(--emerald) 45%,transparent);background:var(--emerald-tint)}
+
+/* hero stat card */
+.statcard{
+  background:var(--surface);border:1px solid var(--line);border-radius:20px;
+  padding:clamp(1.5rem,3vw,2.1rem);box-shadow:var(--shadow-lift);
+}
+.statcard .cap{font-family:"Zen Kaku Gothic New";font-weight:700;color:var(--ink-faint);font-size:.85rem;letter-spacing:.04em}
+.bigstat{display:flex;align-items:baseline;gap:.25em;margin:.3rem 0 .1rem;font-weight:900;line-height:1;color:var(--gold);
+  font-family:"Zen Kaku Gothic New",sans-serif;font-variant-numeric:tabular-nums}
+.bigstat .num{font-size:clamp(3.6rem,11vw,5.4rem)}
+.bigstat .unit{font-size:clamp(1.3rem,3vw,1.9rem);color:var(--ink)}
+.statcard .sub{color:var(--ink-soft);font-size:.95rem;margin-top:.2rem}
+.statcard .rule{height:1px;background:var(--line);margin:1.2rem 0}
+
+/* ---------- burden bar (reusable) ---------- */
+.burden{margin-top:.4rem}
+.burden .track{
+  display:flex;height:2.7rem;border-radius:10px;overflow:hidden;
+  border:1px solid var(--line-strong);background:var(--surface-2);
+}
+.burden .seg{display:flex;align-items:center;justify-content:center;color:#fff;
+  font-family:"Zen Kaku Gothic New";font-weight:700;font-size:.82rem;white-space:nowrap;
+  transition:width 1.1s cubic-bezier(.22,1,.36,1);overflow:hidden}
+/* default (no-JS safe): bars shown at full target width */
+.burden .seg.s1{width:30%}
+.burden .seg.s2{width:60%}
+.burden .seg.s3{width:10%}
+/* JS-enhanced: start collapsed, then animate to target when revealed */
+html.reveal-on .burden .seg{width:0}
+html.reveal-on .burden.in .seg.s1{width:30%}
+html.reveal-on .burden.in .seg.s2{width:60%}
+html.reveal-on .burden.in .seg.s3{width:10%}
+.seg.s1{background:linear-gradient(180deg,var(--emerald),var(--emerald-deep))}
+.seg.s2{background:linear-gradient(180deg,var(--gold-bright),var(--gold))}
+.seg.s3{background:repeating-linear-gradient(45deg,var(--surface-2),var(--surface-2) 6px,transparent 6px,transparent 12px);color:var(--ink-soft);border-left:1px dashed var(--line-strong)}
+.burden .legend{display:flex;flex-wrap:wrap;gap:.4rem 1.3rem;margin-top:.85rem;font-size:.83rem;color:var(--ink-soft)}
+.burden .legend b{color:var(--ink);font-weight:700}
+.dot{display:inline-block;width:.7rem;height:.7rem;border-radius:3px;margin-right:.45rem;vertical-align:-1px}
+.dot.e{background:var(--emerald)}.dot.g{background:var(--gold)}.dot.n{background:var(--ink-faint)}
+
+/* ---------- summary cards ---------- */
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.cards{grid-template-columns:1fr}}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:16px;
+  padding:1.5rem 1.4rem;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:.5rem;
+}
+.card .ic{font-size:1.5rem;line-height:1}
+.card h3{font-family:"Zen Kaku Gothic New";font-weight:900;font-size:1.05rem}
+.card p{color:var(--ink-soft);font-size:.93rem;line-height:1.75}
+
+/* ---------- definition callout ---------- */
+.define{
+  background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--emerald);
+  border-radius:14px;padding:clamp(1.4rem,3vw,2rem);box-shadow:var(--shadow);
+}
+.define .q{font-family:"Zen Old Mincho";font-weight:700;color:var(--emerald-deep);font-size:1.15rem;margin-bottom:.6rem}
+:root[data-theme="dark"] .define .q{color:var(--emerald)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .define .q{color:var(--emerald)}}
+.define .a{font-size:1.12rem;line-height:1.95}
+.define .a b{color:var(--ink);font-weight:900;box-shadow:inset 0 -.5em 0 var(--gold-tint)}
+
+/* ---------- flow diagram ---------- */
+.flow{display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch;gap:1rem;margin-top:.5rem}
+@media(max-width:760px){.flow{grid-template-columns:1fr}}
+.node{
+  background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:1.4rem 1.3rem;
+  box-shadow:var(--shadow);display:flex;flex-direction:column;gap:.5rem;text-align:center;justify-content:center;
+}
+.node.company{border-top:4px solid var(--civic)}
+.node.gov{border-top:4px solid var(--emerald)}
+.node .role{font-family:"Zen Kaku Gothic New";font-weight:900;font-size:1.2rem}
+.node .ic{font-size:2rem}
+.node .desc{color:var(--ink-soft);font-size:.9rem;line-height:1.6}
+.uses{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;margin-top:.3rem}
+.uses span{font-size:.75rem;font-weight:700;padding:.25rem .6rem;border-radius:999px;background:var(--emerald-tint);color:var(--emerald-deep);border:1px solid color-mix(in srgb,var(--emerald) 30%,transparent)}
+:root[data-theme="dark"] .uses span,:root:not([data-theme="light"]) .uses span{color:var(--emerald)}
+.arrow-mid{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem;min-width:8rem}
+.arrow-mid .lab{font-family:"Zen Kaku Gothic New";font-weight:700;font-size:.82rem;color:var(--civic)}
+.arrow-mid .line{position:relative;width:100%;height:2px;background:var(--civic);border-radius:2px}
+.arrow-mid .line::after{content:"";position:absolute;right:-2px;top:50%;transform:translateY(-50%);
+  border-left:9px solid var(--civic);border-top:6px solid transparent;border-bottom:6px solid transparent}
+@media(max-width:760px){
+  .arrow-mid{min-width:0;padding:.3rem 0}
+  .arrow-mid .line{width:2px;height:2.4rem}
+  .arrow-mid .line::after{right:50%;top:auto;bottom:-2px;transform:translateX(50%);
+    border-left:6px solid transparent;border-right:6px solid transparent;border-top:9px solid var(--civic);border-bottom:0}
+}
+.returnbar{
+  margin-top:1rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap;
+  background:linear-gradient(90deg,var(--gold-tint),transparent);
+  border:1px solid color-mix(in srgb,var(--gold) 35%,transparent);border-radius:14px;
+  padding:1rem 1.3rem;
+}
+.returnbar .big{font-family:"Zen Kaku Gothic New";font-weight:900;color:var(--gold);font-size:1.5rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+.returnbar .txt{color:var(--ink-soft);font-size:.95rem}
+.returnbar .txt b{color:var(--ink);font-weight:700}
+.returnbar .back{font-size:1.5rem;color:var(--gold)}
+
+/* ---------- breakdown / table ---------- */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,3vw,2.5rem);align-items:start}
+.two>*{min-width:0}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:30rem;font-size:.95rem}
+caption{text-align:left;padding:.3rem 0 .8rem;color:var(--ink-faint);font-size:.85rem}
+th,td{padding:.85rem 1rem;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{background:var(--surface-2);font-family:"Zen Kaku Gothic New";font-weight:900;font-size:.85rem;color:var(--ink);letter-spacing:.02em}
+tbody tr:last-child td{border-bottom:none}
+td .val{font-weight:900;color:var(--emerald-deep);font-variant-numeric:tabular-nums}
+:root[data-theme="dark"] td .val,:root:not([data-theme="light"]) td .val{color:var(--emerald)}
+tfoot td{background:var(--emerald-tint);font-weight:900}
+.note{font-size:.82rem;color:var(--ink-faint);margin-top:.7rem;line-height:1.7}
+
+/* comparison table emphasis */
+.cmp td:nth-child(2){background:color-mix(in srgb,var(--emerald-tint) 60%,transparent)}
+.cmp .you{font-weight:900;color:var(--emerald-deep)}
+:root[data-theme="dark"] .cmp .you,:root:not([data-theme="light"]) .cmp .you{color:var(--emerald)}
+
+/* ---------- example sim ---------- */
+.sim{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow-lift);overflow:hidden}
+.sim-head{padding:1.4rem clamp(1.4rem,3vw,2rem);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem 1rem}
+.sim-head .t{font-family:"Zen Kaku Gothic New";font-weight:900;font-size:1.15rem}
+.sim-head .in{margin-left:auto;color:var(--ink-soft);font-size:.9rem}
+.sim-head .in b{font-family:"Zen Kaku Gothic New";font-weight:900;color:var(--ink);font-size:1.3rem;font-variant-numeric:tabular-nums}
+.sim-body{padding:clamp(1.4rem,3vw,2rem);display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+@media(max-width:640px){.sim-body{grid-template-columns:1fr}}
+.simrow{background:var(--surface-2);border-radius:14px;padding:1.2rem 1.3rem;display:flex;flex-direction:column;gap:.2rem}
+.simrow .lab{font-weight:700;color:var(--ink-soft);font-size:.88rem}
+.simrow .amt{font-family:"Zen Kaku Gothic New";font-weight:900;font-size:1.9rem;font-variant-numeric:tabular-nums;line-height:1.2}
+.simrow.reduce .amt{color:var(--gold)}
+.simrow.real{background:var(--emerald-tint);border:1px solid color-mix(in srgb,var(--emerald) 30%,transparent)}
+.simrow.real .amt{color:var(--emerald-deep)}
+:root[data-theme="dark"] .simrow.real .amt,:root:not([data-theme="light"]) .simrow.real .amt{color:var(--emerald)}
+.simrow .mini{font-size:.8rem;color:var(--ink-faint)}
+
+/* ---------- steps ---------- */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;counter-reset:step}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+.step{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:1.6rem 1.3rem 1.4rem;box-shadow:var(--shadow)}
+.step::before{
+  counter-increment:step;content:counter(step,decimal-leading-zero);
+  font-family:"Zen Old Mincho";font-weight:900;font-size:1.5rem;color:var(--emerald);
+  display:block;margin-bottom:.5rem;font-variant-numeric:tabular-nums
+}
+.step h3{font-family:"Zen Kaku Gothic New";font-weight:900;font-size:1rem;margin-bottom:.4rem}
+.step p{color:var(--ink-soft);font-size:.88rem;line-height:1.7}
+
+/* ---------- cautions ---------- */
+.cautions{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+@media(max-width:700px){.cautions{grid-template-columns:1fr}}
+.caution{display:flex;gap:.9rem;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:14px;padding:1.2rem 1.3rem;box-shadow:var(--shadow)}
+.caution .mk{color:var(--gold);font-weight:900;font-size:1.2rem;line-height:1.4}
+.caution h3{font-family:"Zen Kaku Gothic New";font-weight:900;font-size:1rem;margin-bottom:.25rem}
+.caution p{color:var(--ink-soft);font-size:.9rem;line-height:1.7}
+
+/* ---------- FAQ ---------- */
+.faq{display:flex;flex-direction:column;gap:.7rem}
+details{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+summary{
+  list-style:none;cursor:pointer;padding:1.1rem 1.4rem;display:flex;align-items:center;gap:.9rem;
+  font-family:"Zen Kaku Gothic New";font-weight:700;font-size:1.02rem;
+}
+summary::-webkit-details-marker{display:none}
+summary .qm{flex:none;width:1.7rem;height:1.7rem;border-radius:8px;background:var(--emerald-tint);color:var(--emerald-deep);
+  display:grid;place-items:center;font-weight:900;font-size:.95rem}
+:root[data-theme="dark"] summary .qm,:root:not([data-theme="light"]) summary .qm{color:var(--emerald)}
+summary .cv{margin-left:auto;flex:none;transition:transform .25s ease;color:var(--ink-faint)}
+details[open] summary .cv{transform:rotate(45deg)}
+.faq .body{padding:0 1.4rem 1.2rem 4rem;color:var(--ink-soft);font-size:.95rem;line-height:1.85}
+
+/* ---------- footer ---------- */
+footer{background:var(--surface);border-top:1px solid var(--line);padding:clamp(2.5rem,5vw,3.5rem) 0}
+footer .src{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;font-size:.92rem}
+footer .disc{margin-top:1.4rem;font-size:.82rem;color:var(--ink-faint);line-height:1.8;max-width:52rem}
+footer h3{font-family:"Zen Kaku Gothic New";font-weight:900;font-size:.9rem;letter-spacing:.05em;color:var(--ink-faint);margin-bottom:.7rem}
+
+/* theme toggle */
+.toggle{position:fixed;top:1rem;right:1rem;z-index:20;background:var(--surface);border:1px solid var(--line-strong);
+  color:var(--ink);border-radius:999px;padding:.5rem .9rem;font-family:"Zen Kaku Gothic New";font-weight:700;font-size:.8rem;
+  cursor:pointer;box-shadow:var(--shadow);display:inline-flex;align-items:center;gap:.4rem}
+.toggle:hover{border-color:var(--emerald)}
+
+:focus-visible{outline:2.5px solid var(--emerald);outline-offset:2px;border-radius:4px}
+
+/* reveal — gated on html.reveal-on so content is ALWAYS visible when JS is off/blocked/slow */
+html.reveal-on .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,1,.36,1)}
+html.reveal-on .reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  html.reveal-on .reveal{opacity:1;transform:none;transition:none}
+  .burden .seg{transition:none}
+}
+</style>
+</head>
+<body>
+
+<button class="toggle" id="themeToggle" aria-label="配色を切り替え"><span id="themeIcon">◐</span><span id="themeLabel">配色</span></button>
+
+<!-- ===================== HERO ===================== -->
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">地方創生応援税制</span>
+        <h1>寄付した額の<br><span class="hl">最大9割</span>が、税から戻る。</h1>
+        <p class="lede">企業版ふるさと納税は、企業が自治体の地方創生プロジェクトへ寄付すると、法人税などが大きく軽減される国の制度。<b>実質の負担は、およそ1割だけ</b>です。</p>
+        <div class="tagpair">
+          <span class="chip emph">実質負担 約1割</span>
+          <span class="chip">1回 10万円〜</span>
+          <span class="chip">返礼品なし</span>
+          <span class="chip">青色申告の法人が対象</span>
+        </div>
+      </div>
+
+      <aside class="statcard reveal" aria-label="負担の内訳">
+        <div class="cap">1万円 寄付すると…</div>
+        <div class="bigstat"><span class="num tabular">9,000</span><span class="unit">円 が軽減</span></div>
+        <div class="sub">残る自己負担は <b style="color:var(--ink);font-weight:900">約1,000円</b>。寄付額の1割です。</div>
+        <div class="rule"></div>
+        <div class="burden" id="heroBurden">
+          <div class="track" role="img" aria-label="損金算入 約3割、税額控除 最大6割、実質負担 約1割">
+            <div class="seg s1">損金 3割</div>
+            <div class="seg s2">税額控除 6割</div>
+            <div class="seg s3">1割</div>
+          </div>
+          <div class="legend">
+            <span><span class="dot e"></span><b>損金算入</b> 約3割</span>
+            <span><span class="dot g"></span><b>税額控除</b> 最大6割</span>
+            <span><span class="dot n"></span><b>実質負担</b> 約1割</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== 30秒でわかる ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">30秒でわかる</span>
+      <h2>要するに、こういう制度です</h2>
+      <p>むずかしい正式名称は「地方創生応援税制」。中身は、次の4つを押さえれば十分です。</p>
+    </div>
+    <div class="cards">
+      <div class="card reveal"><span class="ic">🏙️</span><h3>誰に寄付？</h3><p>国が認定した<b>自治体の地方創生プロジェクト</b>に寄付します。子育て・教育・産業振興・環境など。</p></div>
+      <div class="card reveal"><span class="ic">💹</span><h3>何が得？</h3><p>寄付額の<b>最大9割</b>が法人税・法人住民税・法人事業税から軽減。実質負担は約1割。</p></div>
+      <div class="card reveal"><span class="ic">🎁</span><h3>個人版との違い</h3><p>個人版と違い<b>返礼品はなし</b>。見返りではなく、税優遇と地域貢献が目的です。</p></div>
+      <div class="card reveal"><span class="ic">📅</span><h3>いくらから？</h3><p><b>1回10万円以上</b>から。黒字（納税している）の法人ほど効果が大きくなります。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== そもそも何？ ===================== -->
+<section class="band">
+  <div class="wrap narrow">
+    <div class="sec-head reveal" style="text-align:center;margin-left:auto;margin-right:auto">
+      <span class="eyebrow" style="justify-content:center">そもそも何？</span>
+      <h2>ひとことで言うと</h2>
+    </div>
+    <div class="define reveal">
+      <div class="q">Q. 企業版ふるさと納税って何？</div>
+      <p class="a">A. <b>企業が、応援したい自治体の地方創生事業に寄付する</b>と、その<b>寄付額の最大9割ぶんの税金が軽くなる</b>国の制度です。地域は活動の資金を得られ、企業は税負担を抑えながら社会貢献できる——両者にメリットがある仕組みです。</p>
+    </div>
+    <p class="note reveal" style="text-align:center;margin-top:1.2rem">正式名称は「地方創生応援税制」。2016年度に創設され、2020年度の改正で軽減割合が大幅に拡充されました。</p>
+  </div>
+</section>
+
+<!-- ===================== お金の流れ ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">お金の流れ</span>
+      <h2>寄付と、戻ってくる税の関係</h2>
+      <p>お金は「企業 → 自治体」へ流れ、そのぶんの税が「最大9割」戻ってきます。図で見ると一目瞭然です。</p>
+    </div>
+
+    <div class="flow reveal">
+      <div class="node company">
+        <span class="ic">🏢</span>
+        <span class="role">企業</span>
+        <span class="desc">黒字の法人。<br>応援先を選んで寄付する。</span>
+      </div>
+      <div class="arrow-mid">
+        <span class="lab">寄付する（10万円〜）</span>
+        <span class="line"></span>
+      </div>
+      <div class="node gov">
+        <span class="ic">🏙️</span>
+        <span class="role">自治体</span>
+        <span class="desc">国が認定した地方創生プロジェクトに活用。</span>
+        <div class="uses"><span>子育て</span><span>教育</span><span>産業振興</span><span>環境</span><span>防災</span></div>
+      </div>
+    </div>
+
+    <div class="returnbar reveal">
+      <span class="back">↩</span>
+      <span class="big">最大9割</span>
+      <span class="txt"><b>税額控除＋損金算入</b>のダブルで、寄付額の最大9割が法人税・法人住民税・法人事業税から軽減されて企業に戻る。<b>実質負担は約1割</b>。</span>
+    </div>
+    <p class="note reveal">※ 見返り（返礼品や補助金などの便宜供与）を受け取ることは禁止されています。あくまで「寄付」です。</p>
+  </div>
+</section>
+
+<!-- ===================== 節税の内訳 ===================== -->
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">なぜ9割も？</span>
+      <h2>「約3割」＋「最大6割」の合わせ技</h2>
+      <p>軽減は2階建て。もともとの<b>損金算入で約3割</b>、そこに<b>拡充された税額控除で最大6割</b>が上乗せされ、合計で最大約9割になります。</p>
+    </div>
+
+    <div class="two">
+      <div class="reveal">
+        <div class="burden" id="breakBurden" style="background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:1.5rem;box-shadow:var(--shadow)">
+          <div style="font-family:'Zen Kaku Gothic New';font-weight:900;margin-bottom:.9rem">寄付額を10割としたときの内訳</div>
+          <div class="track" style="height:3.2rem" role="img" aria-label="損金算入 約3割、税額控除 最大6割、実質負担 約1割">
+            <div class="seg s1">損金 約3割</div>
+            <div class="seg s2">税額控除 最大6割</div>
+            <div class="seg s3">1割</div>
+          </div>
+          <div class="legend">
+            <span><span class="dot e"></span><b>損金算入</b>：寄付は経費扱い → 法人実効税率(約30%)ぶん軽減</span>
+            <span><span class="dot g"></span><b>税額控除</b>：2020年拡充。寄付額の最大6割を税額から直接控除</span>
+            <span><span class="dot n"></span><b>実質負担</b>：残る約1割</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <div class="tablewrap">
+          <table>
+            <caption>税額控除（最大6割）の内訳</caption>
+            <thead><tr><th>税目</th><th>控除の割合</th><th>控除の上限</th></tr></thead>
+            <tbody>
+              <tr><td>法人住民税</td><td><span class="val">寄付額の4割</span></td><td>法人住民税 法人税割額の20%</td></tr>
+              <tr><td>法人税</td><td><span class="val">寄付額の1割</span></td><td>法人税額の5%（住民税で控除しきれない分）</td></tr>
+              <tr><td>法人事業税</td><td><span class="val">寄付額の2割</span></td><td>法人事業税額の20%</td></tr>
+            </tbody>
+            <tfoot><tr><td>税額控除 合計</td><td colspan="2">最大 6割（＋損金算入 約3割 ＝ 最大約9割）</td></tr></tfoot>
+          </table>
+        </div>
+        <p class="note">各税目に上限があるため、法人の税額規模によっては最大の9割に届かない場合があります。実際の軽減額は税理士等にご確認を。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 具体例 ===================== -->
+<section>
+  <div class="wrap narrow">
+    <div class="sec-head reveal">
+      <span class="eyebrow">具体例でイメージ</span>
+      <h2>1,000万円を寄付したら？</h2>
+      <p>最大効果が出た場合のイメージです。実際は控除上限により変動します。</p>
+    </div>
+    <div class="sim reveal">
+      <div class="sim-head">
+        <span class="t">シミュレーション</span>
+        <span class="in">寄付額 <b class="tabular">1,000万円</b></span>
+      </div>
+      <div class="sim-body">
+        <div class="simrow reduce">
+          <span class="lab">軽減される税額（最大）</span>
+          <span class="amt tabular">▲900万円</span>
+          <span class="mini">損金算入 約300万円 ＋ 税額控除 最大600万円</span>
+        </div>
+        <div class="simrow real">
+          <span class="lab">企業の実質負担</span>
+          <span class="amt tabular">約100万円</span>
+          <span class="mini">寄付額のおよそ1割</span>
+        </div>
+      </div>
+    </div>
+    <p class="note reveal" style="text-align:center">つまり、<b style="color:var(--ink)">約100万円の負担で、1,000万円ぶんの地方創生を後押しできる</b>——これが最大のポイントです。</p>
+  </div>
+</section>
+
+<!-- ===================== 個人版との違い ===================== -->
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">よくある混同</span>
+      <h2>個人版ふるさと納税との違い</h2>
+      <p>名前は似ていますが、対象も仕組みもかなり違います。特に「返礼品」と「本社所在地」に注意。</p>
+    </div>
+    <div class="tablewrap reveal">
+      <table class="cmp">
+        <thead><tr><th style="min-width:7rem">項目</th><th>企業版（この制度）</th><th>個人版</th></tr></thead>
+        <tbody>
+          <tr><td>寄付する人</td><td class="you">法人（企業）</td><td>個人</td></tr>
+          <tr><td>軽減のしくみ</td><td class="you">最大約9割を軽減（実質1割負担）</td><td>実質2,000円の負担で全額</td></tr>
+          <tr><td>返礼品</td><td class="you">なし（禁止）</td><td>あり</td></tr>
+          <tr><td>最低寄付額</td><td class="you">1回10万円以上</td><td>特になし</td></tr>
+          <tr><td>寄付先</td><td class="you">国が認定した地方創生事業</td><td>自治体全般</td></tr>
+          <tr><td>本社の所在地へ</td><td class="you">対象外（寄付できない）</td><td>制限なし</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== メリット ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">企業側のメリット</span>
+      <h2>税の軽減だけじゃない</h2>
+    </div>
+    <div class="cards">
+      <div class="card reveal"><span class="ic">💰</span><h3>税負担を圧縮</h3><p>最大約9割の軽減で、実質1割の負担。使い道の決まっていた税の一部を、自ら選んだ地域へ。</p></div>
+      <div class="card reveal"><span class="ic">📣</span><h3>企業ブランド向上</h3><p>SDGs・ESG・CSRの具体的な取り組みとして発信でき、企業イメージや採用力の向上に。</p></div>
+      <div class="card reveal"><span class="ic">🤝</span><h3>地域とのつながり</h3><p>自治体との新たな関係が生まれ、事業連携や新規ビジネスのきっかけにも。</p></div>
+      <div class="card reveal"><span class="ic">🧑‍💼</span><h3>人材派遣型も</h3><p>寄付に加え社員を自治体へ派遣する「人材派遣型」なら、人材育成や関係人口づくりにも効果。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 注意点 ===================== -->
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">使う前に</span>
+      <h2>ここだけは注意</h2>
+      <p>効果を取りこぼさない、ルール違反にならないための5つのポイント。</p>
+    </div>
+    <div class="cautions">
+      <div class="caution reveal"><span class="mk">!</span><div><h3>本社のある自治体はNG</h3><p>本社（主たる事務所）が所在する地方公共団体への寄付は対象外です。</p></div></div>
+      <div class="caution reveal"><span class="mk">!</span><div><h3>黒字の法人向け</h3><p>軽減は「納める税」から引く仕組み。赤字などで税額が小さいと効果は限定的です。</p></div></div>
+      <div class="caution reveal"><span class="mk">!</span><div><h3>返礼品・見返りは禁止</h3><p>返礼品や、寄付の代償としての補助金・便宜供与を受け取ることはできません。</p></div></div>
+      <div class="caution reveal"><span class="mk">!</span><div><h3>控除には上限がある</h3><p>税目ごとに上限があり、寄付額が大きすぎると最大9割に届かないことがあります。</p></div></div>
+      <div class="caution reveal"><span class="mk">!</span><div><h3>10万円以上／申告が必要</h3><p>1回10万円以上が対象。適用には受領証明書をもとにした確定申告が必要です。</p></div></div>
+      <div class="caution reveal"><span class="mk">!</span><div><h3>制度の期限を確認</h3><p>拡充措置は延長され現在も継続中ですが、適用期限は改正で変わります。最新は内閣府で確認を。</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 流れ ===================== -->
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">利用の流れ</span>
+      <h2>寄付から税軽減まで、5ステップ</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><h3>寄付先を探す</h3><p>内閣府のポータルや自治体の情報から、応援したい地方創生プロジェクトを選ぶ。</p></div>
+      <div class="step reveal"><h3>自治体へ申し出</h3><p>選んだ自治体に寄付の意向を伝え、対象事業や手続きを確認する。</p></div>
+      <div class="step reveal"><h3>寄付を実行</h3><p>10万円以上を寄付。企業名の公表可否なども事前に相談しておく。</p></div>
+      <div class="step reveal"><h3>受領証明書を受取</h3><p>自治体から発行される寄付の受領証明書を受け取り、保管する。</p></div>
+      <div class="step reveal"><h3>確定申告</h3><p>証明書をもとに、損金算入と税額控除を確定申告で申告して適用。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FAQ ===================== -->
+<section class="band">
+  <div class="wrap narrow">
+    <div class="sec-head reveal">
+      <span class="eyebrow">FAQ</span>
+      <h2>よくある質問</h2>
+    </div>
+    <div class="faq">
+      <details class="reveal"><summary><span class="qm">Q</span>本当に9割も戻ってくるの？<span class="cv">＋</span></summary><div class="body">損金算入による約3割の軽減と、2020年度に拡充された税額控除の最大6割を合わせて「最大約9割」です。ただし税額控除は税目ごとに上限があるため、法人の税額規模によっては9割に届かないこともあります。</div></details>
+      <details class="reveal"><summary><span class="qm">Q</span>返礼品はもらえる？<span class="cv">＋</span></summary><div class="body">もらえません。企業版は経済的な見返りの受け取りが禁止されており、返礼品はありません。目的は税優遇と地域貢献です。</div></details>
+      <details class="reveal"><summary><span class="qm">Q</span>赤字の会社でも使える？<span class="cv">＋</span></summary><div class="body">仕組み上、納める税額から控除するため、赤字などで税額が小さい場合は効果が限定的になります。基本的には黒字（納税している）法人に向いた制度です。</div></details>
+      <details class="reveal"><summary><span class="qm">Q</span>いくらから寄付できる？<span class="cv">＋</span></summary><div class="body">1回あたり10万円以上が対象です。上限額そのものはありませんが、控除の上限により実質負担が1割より増える場合があります。</div></details>
+      <details class="reveal"><summary><span class="qm">Q</span>本社のある市に寄付できる？<span class="cv">＋</span></summary><div class="body">できません。本社（主たる事務所）が所在する地方公共団体への寄付は制度の対象外です。他の地域の事業を応援する形になります。</div></details>
+      <details class="reveal"><summary><span class="qm">Q</span>手続きは難しい？<span class="cv">＋</span></summary><div class="body">流れ自体はシンプルで、寄付先選び → 寄付 → 受領証明書の受取 → 確定申告の4〜5ステップ。税額控除の計算は上限があるため、税理士に相談すると確実です。</div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="wrap">
+    <h3>出典・くわしく調べる</h3>
+    <div class="src">
+      <a href="https://www.chisou.go.jp/tiiki/tiikisaisei/kigyou_furusato.html" target="_blank" rel="noopener noreferrer">内閣府 地方創生推進事務局「企業版ふるさと納税」</a>
+      <a href="https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/furusato/policy/" target="_blank" rel="noopener noreferrer">総務省 ふるさと納税ポータル</a>
+    </div>
+    <p class="disc">
+      本ページは企業版ふるさと納税（地方創生応援税制）の一般的な内容をわかりやすく解説したものであり、公的機関が発行する公式情報ではありません。控除割合・上限・適用期限・対象事業などの制度内容は法改正により変わります。実際の適用可否や軽減額は、必ず内閣府・総務省の公表資料および税理士・所轄自治体でご確認ください。数値は最大効果の目安であり、個別の税務・投資判断を保証するものではありません。
+    </p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  /* theme toggle */
+  var root=document.documentElement, btn=document.getElementById('themeToggle');
+  var icon=document.getElementById('themeIcon');
+  function apply(t){
+    if(t){root.setAttribute('data-theme',t);}else{root.removeAttribute('data-theme');}
+    icon.textContent = (t==='dark')?'☾':(t==='light')?'☀':'◐';
+  }
+  var saved=null;
+  try{saved=localStorage.getItem('cfn-theme');}catch(e){}
+  if(saved){apply(saved);}
+  btn.addEventListener('click',function(){
+    var cur=root.getAttribute('data-theme');
+    var mqDark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var next;
+    if(!cur){ next = mqDark?'light':'dark'; }
+    else if(cur==='dark'){ next='light'; }
+    else { next='dark'; }
+    apply(next);
+    try{localStorage.setItem('cfn-theme',next);}catch(e){}
+  });
+
+  /* reveal + burden fill — IntersectionObserver, with a failsafe so content is never stuck hidden */
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items=[].slice.call(document.querySelectorAll('.reveal, .burden'));
+  function revealAll(){items.forEach(function(el){el.classList.add('in');});items.length=0;}
+  if(reduce || !('IntersectionObserver' in window)){ revealAll(); return; } // → everything visible
+  document.documentElement.classList.add('reveal-on');   // hidden-until-revealed now active
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+  },{threshold:0.15, rootMargin:'0px 0px -6% 0px'});
+  items.forEach(function(el){ io.observe(el); });
+  setTimeout(revealAll, 4000);   // backstop: guarantee visibility even if IO never fires
+})();
+</script>
+
+</body>
+</html>
